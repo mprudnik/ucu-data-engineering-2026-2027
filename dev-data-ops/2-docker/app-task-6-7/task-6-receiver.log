@@ -1,0 +1,23 @@
+[20:07:46] [7a4368a6fdcb] start: role=receiver, mode=file
+[20:07:46] [7a4368a6fdcb] waiting for /data/messages.log ...
+[20:07:50] [7a4368a6fdcb] read: #1 from a582b7d230fa
+[20:07:52] [7a4368a6fdcb] read: #2 from a582b7d230fa
+[20:07:54] [7a4368a6fdcb] read: #3 from a582b7d230fa
+[20:07:56] [7a4368a6fdcb] read: #4 from a582b7d230fa
+[20:07:58] [7a4368a6fdcb] read: #5 from a582b7d230fa
+[20:08:00] [7a4368a6fdcb] read: #6 from a582b7d230fa
+[20:08:02] [7a4368a6fdcb] read: #7 from a582b7d230fa
+[20:08:04] [7a4368a6fdcb] read: #8 from a582b7d230fa
+[20:08:06] [7a4368a6fdcb] read: #9 from a582b7d230fa
+[20:08:08] [7a4368a6fdcb] read: #10 from a582b7d230fa
+[20:08:10] [7a4368a6fdcb] read: #11 from a582b7d230fa
+[20:08:12] [7a4368a6fdcb] read: #12 from a582b7d230fa
+[20:08:14] [7a4368a6fdcb] read: #13 from a582b7d230fa
+[20:08:16] [7a4368a6fdcb] read: #14 from a582b7d230fa
+[20:08:17] [7a4368a6fdcb] read: #15 from a582b7d230fa
+[20:08:19] [7a4368a6fdcb] read: #16 from a582b7d230fa
+[20:08:21] [7a4368a6fdcb] read: #17 from a582b7d230fa
+[20:08:23] [7a4368a6fdcb] read: #18 from a582b7d230fa
+[20:08:25] [7a4368a6fdcb] read: #19 from a582b7d230fa
+[20:08:27] [7a4368a6fdcb] read: #20 from a582b7d230fa
+[20:08:29] [7a4368a6fdcb] read: #21 from a582b7d230fa
