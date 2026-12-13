@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- deployment.yaml
+- service.yaml
+- ingress.yaml
+namespace: hello-gitops
+images:
+- name: hello-gitops
+  newName: maksymprudnik/hello-gitops
+  newTag: f3f105008bf3cb3e35a34899966cbf61e32bba0b
