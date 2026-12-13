@@ -8,4 +8,4 @@ namespace: hello-gitops
 images:
 - name: hello-gitops
   newName: maksymprudnik/hello-gitops
-  newTag: 4747d294037a6081b88637872027c66d1afb036c
+  newTag: 894535fdc92bfa7d580750321c7ab6664efd019c
