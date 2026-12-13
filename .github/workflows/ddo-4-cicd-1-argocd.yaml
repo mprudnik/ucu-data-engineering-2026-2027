@@ -1,0 +1,71 @@
+name: ddo-4-cicd-1-argocd
+
+on:
+  push:
+    branches: [ddo-ci-cd]
+    paths:
+      - "dev-data-ops/4-cicd/1-argocd/**"
+      - ".github/workflows/ddo-4-cicd-1-argocd.yaml"
+
+env:
+  APP_DIR: dev-data-ops/4-cicd/1-argocd/app
+  K8S_DIR: dev-data-ops/4-cicd/1-argocd/k8s
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        working-directory: ${{ env.APP_DIR }}
+        run: |
+          pip install pytest
+          pip install -r requirements.txt
+
+      - name: Unit tests
+        working-directory: ${{ env.APP_DIR }}
+        run: pytest
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ env.APP_DIR }}
+          push: true
+          platforms: linux/amd64,linux/arm64
+          tags: ${{ secrets.DOCKER_USERNAME }}/hello-gitops:${{ github.sha }}
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: imranismail/setup-kustomize@v2
+
+      - name: Update image tag
+        working-directory: ${{ env.K8S_DIR }}
+        run: |
+          kustomize edit set image hello-gitops=${{ secrets.DOCKER_USERNAME }}/hello-gitops:${{ github.sha }}
+          cat kustomization.yaml
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -am "Bump hello-gitops image to ${{ github.sha }}"
+          git push
