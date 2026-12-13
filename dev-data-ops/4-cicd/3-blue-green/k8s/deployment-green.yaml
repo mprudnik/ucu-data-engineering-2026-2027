@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-green
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hello-blue-green
+      color: green
+  template:
+    metadata:
+      labels:
+        app: hello-blue-green
+        color: green
+    spec:
+      containers:
+        - image: maksymprudnik/hello-blue-green:initial
+          name: hello
+          ports:
+            - name: http
+              containerPort: 8050
