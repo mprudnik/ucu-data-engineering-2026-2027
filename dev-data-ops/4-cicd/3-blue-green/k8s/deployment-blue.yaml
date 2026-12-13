@@ -15,7 +15,7 @@ spec:
         color: blue
     spec:
       containers:
-        - image: maksymprudnik/hello-blue-green:initial
+        - image: maksymprudnik/hello-blue-green:4d32285a706a18d42b70b3bc4510302444fb622b
           name: hello
           ports:
             - name: http
