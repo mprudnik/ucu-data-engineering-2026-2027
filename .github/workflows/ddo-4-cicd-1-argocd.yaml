@@ -4,7 +4,7 @@ on:
   push:
     branches: [ddo-ci-cd]
     paths:
-      - "dev-data-ops/4-cicd/1-argocd/**"
+      - "dev-data-ops/4-cicd/1-argocd/app/**"
       - ".github/workflows/ddo-4-cicd-1-argocd.yaml"
 
 env:
