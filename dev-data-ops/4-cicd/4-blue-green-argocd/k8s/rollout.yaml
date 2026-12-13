@@ -18,7 +18,7 @@ spec:
         app: hello-blue-green-argocd
     spec:
       containers:
-        - image: maksymprudnik/hello-blue-green-argocd:8297147d55b13de02bcf8fa010de568ee2c15c2a
+        - image: maksymprudnik/hello-blue-green-argocd:3db7d98ba5a46bb73edd2f0f9dc9438337b97e57
           name: hello
           ports:
             - name: http
