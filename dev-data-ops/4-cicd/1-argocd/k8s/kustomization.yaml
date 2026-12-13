@@ -7,5 +7,5 @@ resources:
 namespace: hello-gitops
 images:
 - name: hello-gitops
-  newName: elisska/hello-gitops
-  newTag: 6e2278d2f5b39025fc1694965c60d502600fc9d0
+  newName: maksymprudnik/hello-gitops
+  newTag: 4747d294037a6081b88637872027c66d1afb036c
